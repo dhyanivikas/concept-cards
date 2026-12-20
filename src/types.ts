@@ -20,6 +20,7 @@ export type Card = {
   explanation: string;
   takeaway: string;
   graph?: GraphSpec;
+  graphOnFront?: boolean;
 };
 export type ReviewEvent = {
   id: string;

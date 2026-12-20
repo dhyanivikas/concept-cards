@@ -8,3 +8,6 @@
 
 /* Short lines keep concept refreshers easy to scan on both sides of a card. */
 .answer,.explanation>p{white-space:pre-line}
+
+.skill-info h2{font-size:1rem;letter-spacing:-.01em;line-height:1.5}
+@media(max-width:600px){.skill-info h2{font-size:.9rem}.skill-row .button.small{max-width:110px}.library-toolbar>.muted{font-size:.75rem}}

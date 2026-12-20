@@ -1,4 +1,4 @@
-import type { Card, Progress, ReviewEvent } from './types.ts';
+import type { Card, Progress, ReviewEvent, SectionId } from './types.ts';
 
 export const DAY = 86_400_000;
 export const INTERVALS = [1, 3, 7, 14, 30];
@@ -36,16 +36,33 @@ export function deriveProgress(events: ReviewEvent[]): Record<string, Progress> 
   return result;
 }
 
-export function studyQueue(cards: Card[], events: ReviewEvent[], limit = 8, mode: 'review' | 'explore' = 'review', now = Date.now()): Card[] {
-  const progress = deriveProgress(events);
-  const priority = (card: Card) => {
-    const p = progress[card.id];
-    if (mode === 'explore') return p ? 1 : 0;
-    return p && p.dueAt <= now ? 0 : !p ? 1 : 2;
-  };
-  return [...cards].sort((a, b) => priority(a) - priority(b)
-    || (progress[a.id]?.dueAt || 0) - (progress[b.id]?.dueAt || 0)
-    || a.id.localeCompare(b.id, undefined, { numeric: true })).slice(0, limit);
+// Fresh selection and order on every session. Topic groups stay internal so a
+// short round covers several concepts without showing strategy clues up front.
+export function randomSectionSession(cards: Card[], section: SectionId, limit = 8, random = Math.random): Card[] {
+  const count = Math.min(8, Math.max(5, Number.isFinite(limit) ? Math.floor(limit) : 8));
+  const eligible = [...new Map(cards.filter(c => c.section === section).map(c => [c.id, c])).values()];
+  if (eligible.length < 5) return [];
+  function shuffled<T>(items: T[]): T[] {
+    const result = [...items];
+    for (let i = result.length - 1; i > 0; i--) {
+      const j = Math.floor(random() * (i + 1));
+      [result[i], result[j]] = [result[j], result[i]];
+    }
+    return result;
+  }
+  const groups = new Map<string, Card[]>();
+  for (const card of shuffled(eligible)) {
+    const group = groups.get(card.skill) || [];
+    group.push(card); groups.set(card.skill, group);
+  }
+  const picked: Card[] = [];
+  while (picked.length < Math.min(count, eligible.length)) {
+    for (const group of shuffled([...groups.values()].filter(g => g.length))) {
+      picked.push(group.pop()!);
+      if (picked.length === Math.min(count, eligible.length)) break;
+    }
+  }
+  return shuffled(picked);
 }
 
 export function parseBackup(text: string, expectedProfile: string): ReviewEvent[] {
