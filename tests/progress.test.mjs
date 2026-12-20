@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { DAY, deriveProgress, mergeEvents, parseBackup, studyQueue, validEvent } from '../src/progress.ts';
+import { DAY, deriveProgress, mergeEvents, parseBackup, randomSectionSession, validEvent } from '../src/progress.ts';
 import cards from '../src/cards.ts';
 const time=Date.now()-90*DAY;
 const event=(id,cardId='A1-1',rating='confident',usedHint=false,reviewedAt=time)=>({id,cardId,rating,usedHint,reviewedAt});
@@ -27,10 +27,39 @@ test('arrival order does not change a schedule; identical timestamps have a stab
  assert.deepEqual(deriveProgress(history),deriveProgress(history.toReversed()));
  assert.equal(deriveProgress(history)['A1-1'].rating,'again');
 });
-test('due cards lead the queue, then unseen cards, then future reviews',()=>{
- const chosen=cards.slice(0,3),history=[event('a',chosen[0].id,'confident',false,time),event('b',chosen[1].id,'again',false,time)];
- assert.deepEqual(studyQueue(chosen,history,3,'review',time+3600000).map(c=>c.id),[chosen[1].id,chosen[2].id,chosen[0].id]);
- assert.equal(studyQueue(chosen,history,3,'explore',time+3600000)[0].id,chosen[2].id);
+function seeded(seed){return()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};}
+test('section sessions have 5–8 distinct problems from the requested section only',()=>{
+ for(const section of ['A','B','C','D']) for(const size of [5,6,7,8]) for(let seed=1;seed<=20;seed++){
+  const queue=randomSectionSession(cards,section,size,seeded(seed));
+  assert.equal(queue.length,size);assert.equal(new Set(queue.map(c=>c.id)).size,size);
+  assert.ok(queue.every(c=>c.section===section));
+ }
+});
+test('session size is bounded and a bank with fewer than five unique problems cannot start',()=>{
+ assert.equal(randomSectionSession(cards,'A',1,seeded(1)).length,5);
+ assert.equal(randomSectionSession(cards,'A',100,seeded(1)).length,8);
+ assert.equal(randomSectionSession(cards,'A',NaN,seeded(1)).length,8);
+ assert.deepEqual(randomSectionSession(cards.slice(0,4),'A'),[]);
+ assert.deepEqual(randomSectionSession(Array(8).fill(cards[0]),'A'),[]);
+});
+test('random sampling spreads a round across topics without exposing a topic-based sequence',()=>{
+ const a=randomSectionSession(cards,'A',8,seeded(4));assert.equal(new Set(a.map(c=>c.skill)).size,8);
+ const b=randomSectionSession(cards,'B',8,seeded(4));
+ for(const skill of ['B.1','B.2','B.3','B.4'])assert.equal(b.filter(c=>c.skill===skill).length,2);
+ assert.notDeepEqual(a.map(c=>c.id),[...a].sort((x,y)=>x.id.localeCompare(y.id)).map(c=>c.id));
+});
+test('fresh random choices vary selection and order and can reach the complete bank',()=>{
+ const signatures=new Set(),seen=new Set(),random=seeded(41);
+ for(let seed=1;seed<=100;seed++){
+  const queue=randomSectionSession(cards,'A',8,random);
+  signatures.add(queue.map(c=>c.id).join(','));queue.forEach(c=>seen.add(c.id));
+ }
+ assert.ok(signatures.size>90);assert.equal(seen.size,36);
+});
+test('session selection never mutates the problem bank and handles duplicate IDs once',()=>{
+ const ids=cards.map(c=>c.id);
+ const queue=randomSectionSession([...cards,...cards],'C',8,seeded(7));
+ assert.equal(new Set(queue.map(c=>c.id)).size,8);assert.deepEqual(cards.map(c=>c.id),ids);
 });
 test('backup round trip preserves progress and refuses another learner or invalid data',()=>{
  const events=[event('a'),event('b','B2-1','unsure')];
