@@ -1,0 +1,35 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function enrolled(profileId) {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/members/$(request.auth.uid))
+        && (get(/databases/$(database)/documents/members/$(request.auth.uid)).data.role == 'parent'
+          || (get(/databases/$(database)/documents/members/$(request.auth.uid)).data.role == 'learner'
+            && get(/databases/$(database)/documents/members/$(request.auth.uid)).data.profileId == profileId));
+    }
+    function validReview(reviewId) {
+      let e = request.resource.data;
+      return e.keys().hasAll(['id', 'cardId', 'reviewedAt', 'rating', 'usedHint'])
+        && e.keys().hasOnly(['id', 'cardId', 'reviewedAt', 'rating', 'usedHint'])
+        && e.id == reviewId && e.id is string && e.id.matches('[a-zA-Z0-9_-]{1,100}')
+        && e.cardId is string && e.cardId.matches('[A-D][1-9]-[1-9][0-9]*')
+        && e.rating in ['again', 'unsure', 'confident'] && e.usedHint is bool
+        && e.reviewedAt is number && e.reviewedAt >= 1577836800000
+        && e.reviewedAt <= request.time.toMillis() + 86400000;
+    }
+    match /members/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid;
+      allow list, create, update, delete: if false;
+    }
+    match /learners/{profileId}/reviews/{reviewId} {
+      allow read: if profileId in ['adrit', 'kavya'] && enrolled(profileId);
+      allow create: if profileId in ['adrit', 'kavya'] && enrolled(profileId) && validReview(reviewId);
+      // Retrying the identical event is harmless; modifying history is forbidden.
+      allow update: if profileId in ['adrit', 'kavya'] && enrolled(profileId)
+        && request.resource.data == resource.data;
+      allow delete: if false;
+    }
+    match /{document=**} { allow read, write: if false; }
+  }
+}

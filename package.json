@@ -1,0 +1,29 @@
+{
+  "name": "concept-cards",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build && node scripts/finish-build.mjs",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "node scripts/prepare-tests.mjs && node --experimental-strip-types --test tests/*.test.mjs",
+    "check:content": "node --experimental-strip-types scripts/check-content.mjs"
+  },
+  "dependencies": {
+    "firebase": "11.0.2",
+    "katex": "0.16.21",
+    "lucide-react": "0.525.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.1",
+    "jsdom": "26.1.0",
+    "@types/katex": "0.16.7",
+    "@types/react": "18.2.53",
+    "@types/react-dom": "18.2.18",
+    "typescript": "5.9.3",
+    "vite": "6.4.1"
+  }
+}
