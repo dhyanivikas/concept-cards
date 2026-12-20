@@ -1,35 +1,27 @@
-# Verification report — release 0.1
+# Verification report — release 0.2
 
-Verified 20 December 2026.
+## Passed locally
 
-## Passed
+- Production TypeScript check, Vite build and versioned service-worker generation.
+- 20 automated tests covering random 5–8-problem sessions, section isolation, unique draws, balanced internal topic coverage, varied selections/order, full-bank reachability with a deterministic random stream, non-mutating sampling, and rejection of undersized banks.
+- Simulated DOM checks cover section-only navigation, the 5/6/7/8 size selector, neutral front titles, hidden answers/concept labels, sticky optional-hint tracking, a completed five-problem session and a further full-size round.
+- Existing tests cover per-learner progress, stable card IDs, event merging, backup validation and review reminders.
+- Content validation: 84 simple problems across 21 internally tagged skills; all 195 delimited mathematical expressions render with KaTeX.
+- All 84 IDs retain their prior concept associations, so recorded reviews still apply.
 
-- GitHub Actions run 50586535768: build and GitHub Pages deployment succeeded. Live app: https://dhyanivikas.github.io/concept-cards/.
-- Production TypeScript check and Vite build.
-- 16 automated interaction/progress tests and content validation: 84 unique cards across 21 skills, with all 154 delimited math expressions validated by KaTeX.
-- The CI step testing learner isolation with the Firestore emulator passed; the suite contains eight tests covering anonymous/unenrolled denial, learner separation, parent access, verified-email enrollment, event validation and immutable/idempotent writes.
-- Real Chrome Google sign-in with the owner's enrolled account succeeded. Parent access to both Adrit and Kavya workspaces works.
-- Live hinted review of A1-1 saved successfully. Firebase console confirmed the review document, rating unsure and usedHint true. The app returned to one explored idea and Saved to cloud after reloading.
-- Desktop appearance inspected in Chrome at 1736 px wide, with no horizontal document overflow.
-- Live Firebase rules published from the repository rules. Spark/no-cost status confirmed. Only the parent is enrolled; children are intentionally deferred.
+## Previously verified in production
 
-## Not yet verified
+- Parent Google sign-in, access to both learner spaces, Firebase saving and review history after reload.
+- The earlier content release updated through the app's update notice with existing progress preserved.
+- Eight Firestore emulator access-rule tests passed in GitHub Actions. Authentication and access rules are unchanged by this release.
 
-- Automatic synchronization between separate physical devices and concurrent/offline reconciliation through the production backend.
-- Actual phone/tablet layouts and touch behavior. The viewport override API did not change the Chrome app's measured dimensions; no mobile visual pass is claimed.
-- Android/iOS installation, offline service-worker operation, upgrade/rollback behavior and screen-reader usability.
+## Acceptance still to verify for this release
 
-The DOM tests verify interaction logic rather than CSS/device compatibility. One sample hinted review remains in Adrit's live history from acceptance testing. Confidence check-ins are self-reports, not IXL scores or mastery assessments.
+- Successful hosted deployment and visible random section flow in Chrome.
+- Actual phones/tablets, physical cross-device concurrent/offline sync, home-screen installation and screen-reader behavior remain unverified. Earlier Chrome viewport emulation did not take effect; do not claim a mobile visual pass.
+
+The app uses self-reported confidence, not automatic answer grading or an IXL score. Random rounds can revisit a previous round's problem; the no-repeat rule applies within a round. Review-date suggestions do not order the random queue.
 
 ## Build maintenance
 
-The original offline-generated lockfile contains incomplete native optional-package entries on Linux. The current CI workflow regenerates a portable lockfile before npm ci and uploads it as an artifact. Build/deployment are working, but retrieving and committing that corrected lockfile and removing the regeneration step remains maintenance work for reproducible installs.
-
-## Concept refresher revision — 20 December 2026
-
-- All 84 cards rewritten in the parent-approved front/back style, preserving every card ID and its skill/concept association.
-- Fronts contain at most 15 words. Backs contain 21–52 whitespace-delimited words, including mathematical notation, with the idea, intuition/example, and a takeaway or pitfall.
-- Review copy now says Show refresher and avoids instructions to work out a problem on paper. Diagrams appear with the back. Optional hints and existing review scheduling remain available.
-- All 16 interaction/progress tests passed, including stable-ID content edits, profile separation, hint tracking, completed review sessions and backup controls.
-- Content check passed for all 84 cards and 190 mathematical expressions; production TypeScript/Vite/service-worker build passed.
-- Physical-device, offline and installation limits above remain applicable.
+The original restricted-cache lockfile contains incomplete optional native entries. The working CI regenerates a portable lockfile before npm ci. Committing the corrected artifact and removing that temporary repair remains separate maintenance work.

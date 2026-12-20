@@ -1,11 +1,11 @@
 # Concept Cards
 
-A mobile-friendly family revision app. Original conceptual cards are aligned to Algebra 2 sections A–D in IXL; this project is independent of IXL and does not connect to IXL accounts or scores.
+A mobile-friendly family revision app. Original simple problems are aligned to Algebra 2 sections A–D in IXL; this project is independent of IXL and does not connect to IXL accounts or scores.
 
-## Release 0.1
+## Release 0.2
 
-- Adrit and Kavya learner spaces; Adrit has 84 cards across 21 skills, and Kavya has a ready-to-grow empty library.
-- Topic and skill browsing, eight-card quick reviews, short concept cues, optional hints, and flip-to-read refreshers with intuition and tiny examples. Mathematical notation and accessible SVG diagrams support the backs.
+- Adrit and Kavya learner spaces; Adrit has 84 problems across four sections (21 internally tagged skills), and Kavya has a ready-to-grow empty library.
+- Section-only reviews with a choice of 5, 6, 7 or 8 simple problems. Each round draws and shuffles a fresh mix, spreading selection across internal topic groups. Fronts show a neutral title and the problem; hints are optional, and answers explain the key step.
 - Honest confidence check-ins and simple spaced repetition. Hinted answers never count as unassisted confidence, even if the hint is hidden before answering.
 - Google sign-in and Firebase Firestore integration for private, cross-device review history.
 - Local outbox, idempotent immutable review events, offline review, explicit pending/saved status, and progress backup/restore.
@@ -48,7 +48,7 @@ Open `preview/concept-cards-preview.html`. This file embeds its dependencies and
 | --- | --- |
 | `src/cards.ts` | Reviewed card content and graph descriptions |
 | `src/curriculum.ts` | Profiles, sections, and IXL skill mapping |
-| `src/progress.ts` | Validation, merge, review queue, scheduling, backup validation |
+| `src/progress.ts` | Validation, merge, random section sampling, scheduling, backups |
 | `src/cloud.ts` | Google sign-in, membership checks, cloud event subscriptions |
 | `src/useReviews.ts` | Per-account local backup, outbox, synchronization state |
 | `src/App.tsx` | Study interface and learner flows |
@@ -60,7 +60,9 @@ Open `preview/concept-cards-preview.html`. This file embeds its dependencies and
 
 ## Maintain the content
 
-Keep existing card IDs unchanged when correcting wording. Add cards through the `skill()` groups in `src/cards.ts`. Each card has a short concept cue, optional-use hint, core idea, intuition/example, takeaway or pitfall, and curriculum skill. Keep each front to one concept, without requiring a calculation. Use short lines on the back, with roughly 20–55 words in total. Diagrams belong with the refresher. Math uses paired dollar delimiters; write prices in words so that they cannot be mistaken for math delimiters.
+Keep existing card IDs and their concept association unchanged when correcting wording. Add original problems to the `cards` array in `src/cards.ts`. Keep prompts short, with small numbers and one core idea per problem. Each item has an internal skill, optional hint, answer, short explanation and takeaway. Topic names are hidden until the answer is revealed; the front title stays neutral. Set `graphOnFront` only when a diagram is part of the question. Other diagrams accompany the answer. Math uses paired dollar delimiters; write prices in words to avoid accidental math delimiters.
+
+A section needs at least five unique problems to start a round. The current bank has 36 in A and 16 each in B–D. Sessions sample topic groups in shuffled rounds, choose random problems without replacement, and shuffle the resulting order. This spreads coverage without following the topic list. A fresh random session can include problems from earlier sessions; no cross-session no-repeat guarantee is made.
 
 Use original explanations and examples. Do not copy IXL question banks. Run content checks and review every new mathematical claim before publishing. Update the expected release counts in `scripts/check-content.mjs` and the version label when expanding the library.
 
@@ -68,7 +70,7 @@ A child can propose changes in a pull request; a parent can review and merge the
 
 ## Progress behavior and limits
 
-The default schedule is 10 minutes after “revisit”; 1 day for uncertain or hinted answers; and 1, 3, 7, 14, then at most 30 days for successive confident unassisted answers. This is a simple revision heuristic, not a validated measure of mastery. A quick review prioritizes due cards, then unseen ideas, then future-due cards when more cards are needed.
+The default schedule is 10 minutes after “revisit”; 1 day for uncertain or hinted answers; and 1, 3, 7, 14, then at most 30 days for successive confident unassisted answers. This is a simple revision heuristic, not a validated measure of mastery. These dates remain progress reminders. Section sessions deliberately use fresh random selection instead of sorting by due date or identifier. The exact open problem and unfinished queue do not synchronize across devices.
 
 Each review has a unique ID. Repeated transmission does not create another attempt. Different devices' reviews are merged deterministically by their recorded time and ID. Keep device clocks reasonably accurate. This release synchronizes review history and schedules, not the exact open card or navigation position of an unfinished session.
 
