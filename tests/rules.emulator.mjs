@@ -58,3 +58,15 @@ test('an enrolled parent email can access both learner spaces',async()=>{
  await assertSucceeds(getDocs(collection(db,'learners','adrit','reviews')));
  await assertSucceeds(getDocs(collection(db,'learners','kavya','reviews')));
 });
+
+test('namespaced new-course identities work without broadening learner access or accepting malformed IDs',async()=>{
+ const db=env.authenticatedContext('son').firestore();
+ const next={...event,id:'new-course-review',cardId:'science-physics__force-1'};
+ await assertSucceeds(setDoc(doc(db,'learners','adrit','reviews',next.id),next));
+ await assertSucceeds(setDoc(doc(db,'learners','adrit','reviews',next.id),next));
+ await assertFails(setDoc(doc(db,'learners','kavya','reviews',next.id),next));
+ for(const [i,cardId] of ['science/physics__force-1','science-physics__','__force-1','science-physics__force_1'].entries()){
+  const id=`malformed-course-${i}`;
+  await assertFails(setDoc(doc(db,'learners','adrit','reviews',id),{...event,id,cardId}));
+ }
+});
