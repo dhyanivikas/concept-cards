@@ -1,0 +1,506 @@
+[
+  {
+    "id": "A1-1",
+    "localId": "A1-1",
+    "skill": "A.1",
+    "section": "A"
+  },
+  {
+    "id": "A1-2",
+    "localId": "A1-2",
+    "skill": "A.1",
+    "section": "A"
+  },
+  {
+    "id": "A1-3",
+    "localId": "A1-3",
+    "skill": "A.1",
+    "section": "A"
+  },
+  {
+    "id": "A1-4",
+    "localId": "A1-4",
+    "skill": "A.1",
+    "section": "A"
+  },
+  {
+    "id": "A2-1",
+    "localId": "A2-1",
+    "skill": "A.2",
+    "section": "A"
+  },
+  {
+    "id": "A2-2",
+    "localId": "A2-2",
+    "skill": "A.2",
+    "section": "A"
+  },
+  {
+    "id": "A2-3",
+    "localId": "A2-3",
+    "skill": "A.2",
+    "section": "A"
+  },
+  {
+    "id": "A2-4",
+    "localId": "A2-4",
+    "skill": "A.2",
+    "section": "A"
+  },
+  {
+    "id": "A3-1",
+    "localId": "A3-1",
+    "skill": "A.3",
+    "section": "A"
+  },
+  {
+    "id": "A3-2",
+    "localId": "A3-2",
+    "skill": "A.3",
+    "section": "A"
+  },
+  {
+    "id": "A3-3",
+    "localId": "A3-3",
+    "skill": "A.3",
+    "section": "A"
+  },
+  {
+    "id": "A3-4",
+    "localId": "A3-4",
+    "skill": "A.3",
+    "section": "A"
+  },
+  {
+    "id": "A4-1",
+    "localId": "A4-1",
+    "skill": "A.4",
+    "section": "A"
+  },
+  {
+    "id": "A4-2",
+    "localId": "A4-2",
+    "skill": "A.4",
+    "section": "A"
+  },
+  {
+    "id": "A4-3",
+    "localId": "A4-3",
+    "skill": "A.4",
+    "section": "A"
+  },
+  {
+    "id": "A4-4",
+    "localId": "A4-4",
+    "skill": "A.4",
+    "section": "A"
+  },
+  {
+    "id": "A5-1",
+    "localId": "A5-1",
+    "skill": "A.5",
+    "section": "A"
+  },
+  {
+    "id": "A5-2",
+    "localId": "A5-2",
+    "skill": "A.5",
+    "section": "A"
+  },
+  {
+    "id": "A5-3",
+    "localId": "A5-3",
+    "skill": "A.5",
+    "section": "A"
+  },
+  {
+    "id": "A5-4",
+    "localId": "A5-4",
+    "skill": "A.5",
+    "section": "A"
+  },
+  {
+    "id": "A6-1",
+    "localId": "A6-1",
+    "skill": "A.6",
+    "section": "A"
+  },
+  {
+    "id": "A6-2",
+    "localId": "A6-2",
+    "skill": "A.6",
+    "section": "A"
+  },
+  {
+    "id": "A6-3",
+    "localId": "A6-3",
+    "skill": "A.6",
+    "section": "A"
+  },
+  {
+    "id": "A6-4",
+    "localId": "A6-4",
+    "skill": "A.6",
+    "section": "A"
+  },
+  {
+    "id": "A7-1",
+    "localId": "A7-1",
+    "skill": "A.7",
+    "section": "A"
+  },
+  {
+    "id": "A7-2",
+    "localId": "A7-2",
+    "skill": "A.7",
+    "section": "A"
+  },
+  {
+    "id": "A7-3",
+    "localId": "A7-3",
+    "skill": "A.7",
+    "section": "A"
+  },
+  {
+    "id": "A7-4",
+    "localId": "A7-4",
+    "skill": "A.7",
+    "section": "A"
+  },
+  {
+    "id": "A8-1",
+    "localId": "A8-1",
+    "skill": "A.8",
+    "section": "A"
+  },
+  {
+    "id": "A8-2",
+    "localId": "A8-2",
+    "skill": "A.8",
+    "section": "A"
+  },
+  {
+    "id": "A8-3",
+    "localId": "A8-3",
+    "skill": "A.8",
+    "section": "A"
+  },
+  {
+    "id": "A8-4",
+    "localId": "A8-4",
+    "skill": "A.8",
+    "section": "A"
+  },
+  {
+    "id": "A9-1",
+    "localId": "A9-1",
+    "skill": "A.9",
+    "section": "A"
+  },
+  {
+    "id": "A9-2",
+    "localId": "A9-2",
+    "skill": "A.9",
+    "section": "A"
+  },
+  {
+    "id": "A9-3",
+    "localId": "A9-3",
+    "skill": "A.9",
+    "section": "A"
+  },
+  {
+    "id": "A9-4",
+    "localId": "A9-4",
+    "skill": "A.9",
+    "section": "A"
+  },
+  {
+    "id": "B1-1",
+    "localId": "B1-1",
+    "skill": "B.1",
+    "section": "B"
+  },
+  {
+    "id": "B1-2",
+    "localId": "B1-2",
+    "skill": "B.1",
+    "section": "B"
+  },
+  {
+    "id": "B1-3",
+    "localId": "B1-3",
+    "skill": "B.1",
+    "section": "B"
+  },
+  {
+    "id": "B1-4",
+    "localId": "B1-4",
+    "skill": "B.1",
+    "section": "B"
+  },
+  {
+    "id": "B2-1",
+    "localId": "B2-1",
+    "skill": "B.2",
+    "section": "B"
+  },
+  {
+    "id": "B2-2",
+    "localId": "B2-2",
+    "skill": "B.2",
+    "section": "B"
+  },
+  {
+    "id": "B2-3",
+    "localId": "B2-3",
+    "skill": "B.2",
+    "section": "B"
+  },
+  {
+    "id": "B2-4",
+    "localId": "B2-4",
+    "skill": "B.2",
+    "section": "B"
+  },
+  {
+    "id": "B3-1",
+    "localId": "B3-1",
+    "skill": "B.3",
+    "section": "B"
+  },
+  {
+    "id": "B3-2",
+    "localId": "B3-2",
+    "skill": "B.3",
+    "section": "B"
+  },
+  {
+    "id": "B3-3",
+    "localId": "B3-3",
+    "skill": "B.3",
+    "section": "B"
+  },
+  {
+    "id": "B3-4",
+    "localId": "B3-4",
+    "skill": "B.3",
+    "section": "B"
+  },
+  {
+    "id": "B4-1",
+    "localId": "B4-1",
+    "skill": "B.4",
+    "section": "B"
+  },
+  {
+    "id": "B4-2",
+    "localId": "B4-2",
+    "skill": "B.4",
+    "section": "B"
+  },
+  {
+    "id": "B4-3",
+    "localId": "B4-3",
+    "skill": "B.4",
+    "section": "B"
+  },
+  {
+    "id": "B4-4",
+    "localId": "B4-4",
+    "skill": "B.4",
+    "section": "B"
+  },
+  {
+    "id": "C1-1",
+    "localId": "C1-1",
+    "skill": "C.1",
+    "section": "C"
+  },
+  {
+    "id": "C1-2",
+    "localId": "C1-2",
+    "skill": "C.1",
+    "section": "C"
+  },
+  {
+    "id": "C1-3",
+    "localId": "C1-3",
+    "skill": "C.1",
+    "section": "C"
+  },
+  {
+    "id": "C1-4",
+    "localId": "C1-4",
+    "skill": "C.1",
+    "section": "C"
+  },
+  {
+    "id": "C2-1",
+    "localId": "C2-1",
+    "skill": "C.2",
+    "section": "C"
+  },
+  {
+    "id": "C2-2",
+    "localId": "C2-2",
+    "skill": "C.2",
+    "section": "C"
+  },
+  {
+    "id": "C2-3",
+    "localId": "C2-3",
+    "skill": "C.2",
+    "section": "C"
+  },
+  {
+    "id": "C2-4",
+    "localId": "C2-4",
+    "skill": "C.2",
+    "section": "C"
+  },
+  {
+    "id": "C3-1",
+    "localId": "C3-1",
+    "skill": "C.3",
+    "section": "C"
+  },
+  {
+    "id": "C3-2",
+    "localId": "C3-2",
+    "skill": "C.3",
+    "section": "C"
+  },
+  {
+    "id": "C3-3",
+    "localId": "C3-3",
+    "skill": "C.3",
+    "section": "C"
+  },
+  {
+    "id": "C3-4",
+    "localId": "C3-4",
+    "skill": "C.3",
+    "section": "C"
+  },
+  {
+    "id": "C4-1",
+    "localId": "C4-1",
+    "skill": "C.4",
+    "section": "C"
+  },
+  {
+    "id": "C4-2",
+    "localId": "C4-2",
+    "skill": "C.4",
+    "section": "C"
+  },
+  {
+    "id": "C4-3",
+    "localId": "C4-3",
+    "skill": "C.4",
+    "section": "C"
+  },
+  {
+    "id": "C4-4",
+    "localId": "C4-4",
+    "skill": "C.4",
+    "section": "C"
+  },
+  {
+    "id": "D1-1",
+    "localId": "D1-1",
+    "skill": "D.1",
+    "section": "D"
+  },
+  {
+    "id": "D1-2",
+    "localId": "D1-2",
+    "skill": "D.1",
+    "section": "D"
+  },
+  {
+    "id": "D1-3",
+    "localId": "D1-3",
+    "skill": "D.1",
+    "section": "D"
+  },
+  {
+    "id": "D1-4",
+    "localId": "D1-4",
+    "skill": "D.1",
+    "section": "D"
+  },
+  {
+    "id": "D2-1",
+    "localId": "D2-1",
+    "skill": "D.2",
+    "section": "D"
+  },
+  {
+    "id": "D2-2",
+    "localId": "D2-2",
+    "skill": "D.2",
+    "section": "D"
+  },
+  {
+    "id": "D2-3",
+    "localId": "D2-3",
+    "skill": "D.2",
+    "section": "D"
+  },
+  {
+    "id": "D2-4",
+    "localId": "D2-4",
+    "skill": "D.2",
+    "section": "D"
+  },
+  {
+    "id": "D3-1",
+    "localId": "D3-1",
+    "skill": "D.3",
+    "section": "D"
+  },
+  {
+    "id": "D3-2",
+    "localId": "D3-2",
+    "skill": "D.3",
+    "section": "D"
+  },
+  {
+    "id": "D3-3",
+    "localId": "D3-3",
+    "skill": "D.3",
+    "section": "D"
+  },
+  {
+    "id": "D3-4",
+    "localId": "D3-4",
+    "skill": "D.3",
+    "section": "D"
+  },
+  {
+    "id": "D4-1",
+    "localId": "D4-1",
+    "skill": "D.4",
+    "section": "D"
+  },
+  {
+    "id": "D4-2",
+    "localId": "D4-2",
+    "skill": "D.4",
+    "section": "D"
+  },
+  {
+    "id": "D4-3",
+    "localId": "D4-3",
+    "skill": "D.4",
+    "section": "D"
+  },
+  {
+    "id": "D4-4",
+    "localId": "D4-4",
+    "skill": "D.4",
+    "section": "D"
+  }
+]
