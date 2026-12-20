@@ -24,3 +24,12 @@ The DOM tests verify interaction logic rather than CSS/device compatibility. One
 ## Build maintenance
 
 The original offline-generated lockfile contains incomplete native optional-package entries on Linux. The current CI workflow regenerates a portable lockfile before npm ci and uploads it as an artifact. Build/deployment are working, but retrieving and committing that corrected lockfile and removing the regeneration step remains maintenance work for reproducible installs.
+
+## Concept refresher revision — 20 December 2026
+
+- All 84 cards rewritten in the parent-approved front/back style, preserving every card ID and its skill/concept association.
+- Fronts contain at most 15 words. Backs contain 21–52 whitespace-delimited words, including mathematical notation, with the idea, intuition/example, and a takeaway or pitfall.
+- Review copy now says Show refresher and avoids instructions to work out a problem on paper. Diagrams appear with the back. Optional hints and existing review scheduling remain available.
+- All 16 interaction/progress tests passed, including stable-ID content edits, profile separation, hint tracking, completed review sessions and backup controls.
+- Content check passed for all 84 cards and 190 mathematical expressions; production TypeScript/Vite/service-worker build passed.
+- Physical-device, offline and installation limits above remain applicable.

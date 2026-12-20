@@ -5,7 +5,7 @@ A mobile-friendly family revision app. Original conceptual cards are aligned to 
 ## Release 0.1
 
 - Adrit and Kavya learner spaces; Adrit has 84 cards across 21 skills, and Kavya has a ready-to-grow empty library.
-- Topic and skill browsing, eight-card quick reviews, optional hints, explanations, mathematical notation, and accessible SVG diagrams.
+- Topic and skill browsing, eight-card quick reviews, short concept cues, optional hints, and flip-to-read refreshers with intuition and tiny examples. Mathematical notation and accessible SVG diagrams support the backs.
 - Honest confidence check-ins and simple spaced repetition. Hinted answers never count as unassisted confidence, even if the hint is hidden before answering.
 - Google sign-in and Firebase Firestore integration for private, cross-device review history.
 - Local outbox, idempotent immutable review events, offline review, explicit pending/saved status, and progress backup/restore.
@@ -60,7 +60,7 @@ Open `preview/concept-cards-preview.html`. This file embeds its dependencies and
 
 ## Maintain the content
 
-Keep existing card IDs unchanged when correcting wording. Add cards through the `skill()` groups in `src/cards.ts`. Each card has a prompt, optional-use hint, answer, explanation, takeaway, type, and curriculum skill. Math uses paired dollar delimiters; write prices in words so that they cannot be mistaken for math delimiters.
+Keep existing card IDs unchanged when correcting wording. Add cards through the `skill()` groups in `src/cards.ts`. Each card has a short concept cue, optional-use hint, core idea, intuition/example, takeaway or pitfall, and curriculum skill. Keep each front to one concept, without requiring a calculation. Use short lines on the back, with roughly 20–55 words in total. Diagrams belong with the refresher. Math uses paired dollar delimiters; write prices in words so that they cannot be mistaken for math delimiters.
 
 Use original explanations and examples. Do not copy IXL question banks. Run content checks and review every new mathematical claim before publishing. Update the expected release counts in `scripts/check-content.mjs` and the version label when expanding the library.
 
