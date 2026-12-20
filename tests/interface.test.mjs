@@ -30,14 +30,16 @@ test('initial workspace presents both learners and all four sections in explicit
 test('hint is optional, answer is hidden first, and hiding a hint does not erase its use',async()=>{
  await click(button('My library'));await click(document.querySelector('[aria-label="Study A.1: Domain and range"]'));
  assert.equal(document.querySelector('.answer'),null);assert.equal(document.querySelector('.hint-box'),null);
+ assert.match(document.querySelector('.card-prompt').textContent,/Which is the input/);
+ assert.match(text(),/RECALL, THEN FLIP/);
  await click(button('I’d like a hint'));assert.ok(document.querySelector('.hint-box'));
  await click(button('Hide hint'));assert.equal(document.querySelector('.hint-box'),null);
- await click(button('Reveal explanation'));assert.ok(document.querySelector('.answer'));
+ await click(button('Show refresher'));assert.ok(document.querySelector('.answer'));
  assert.match(document.querySelector('.confidence-panel').textContent,/used a hint/);
  await click(button('I’ve got this'));
  const saved=JSON.parse(localStorage.getItem('concept-cards:v1:preview:adrit'));
  assert.equal(saved.events.length,1);assert.equal(saved.events[0].usedHint,true);assert.equal(saved.events[0].cardId,'A1-1');
- assert.match(text(),/A missing input/);
+ assert.match(text(),/Fractions: forbidden inputs/);
 });
 test('review history persists after remount and stays separate from Kavya',async()=>{
  await act(async()=>root.unmount());await mount();
@@ -56,7 +58,7 @@ test('skill filtering and a full four-card session reach a real summary',async()
  await click(document.querySelector('[aria-label="Study D.4: Linear functions over unit intervals"]'));
  assert.match(text(),/Card 1 of 4/);
  for(let i=0;i<4;i++){
-  await click(button('Reveal explanation'));await click(button(i===1?'Nearly there':'I’ve got this'));
+  await click(button('Show refresher'));await click(button(i===1?'Nearly there':'I’ve got this'));
   if(i<3)await new Promise(resolve=>setTimeout(resolve,320));
  }
  assert.match(text(),/That’s a good bit of thinking/);assert.match(text(),/4 ideas/);
