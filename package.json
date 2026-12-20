@@ -1,11 +1,11 @@
 {
   "name": "concept-cards",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
-    "build": "tsc --noEmit && vite build && node scripts/finish-build.mjs",
+    "build": "tsc --noEmit && vite build && node scripts/finish-build.mjs && node scripts/check-build.mjs",
     "preview": "vite preview --host 127.0.0.1",
     "test": "node scripts/prepare-tests.mjs && node --experimental-strip-types --test tests/*.test.mjs",
     "check:content": "node --experimental-strip-types scripts/check-content.mjs"

@@ -1,27 +1,25 @@
-# Verification report — release 0.2
+# Verification report — release 0.3
 
 ## Passed locally
 
-- Production TypeScript check, Vite build and versioned service-worker generation.
-- 20 automated tests covering random 5–8-problem sessions, section isolation, unique draws, balanced internal topic coverage, varied selections/order, full-bank reachability with a deterministic random stream, non-mutating sampling, and rejection of undersized banks.
-- Simulated DOM checks cover section-only navigation, the 5/6/7/8 size selector, neutral front titles, hidden answers/concept labels, sticky optional-hint tracking, a completed five-problem session and a further full-size round.
-- Existing tests cover per-learner progress, stable card IDs, event merging, backup validation and review reminders.
-- Content validation: 84 simple problems across 21 internally tagged skills; all 195 delimited mathematical expressions render with KaTeX.
-- All 84 IDs retain their prior concept associations, so recorded reviews still apply.
+- Production TypeScript check and Vite build emit the Algebra 2 bank as a separate lazy course chunk.
+- 35 tests pass: 10 catalog/identity/loading tests, nine simulated DOM interaction tests and 16 progress/session/backup tests.
+- Frozen baseline checks preserve all 84 original Algebra 2 problem IDs and their topic/section associations.
+- Test-only additional subjects verify assignment-driven course selection, arbitrary section IDs, isolated sessions and progress totals, no unrelated course fetch, late-load protection and working retry after a failed load.
+- Existing behavior remains covered: random 5–8 unique problems per session, section isolation, balanced internal topic coverage, neutral fronts, hidden answers/concept labels, sticky hint tracking, complete sessions, learner separation, event merge, schedules and backups.
+- Legacy and namespaced review events round-trip together through the existing version-one backup format.
+- Generic content validation: 84 simple problems across 21 internal topics; all 195 delimited mathematical expressions render with KaTeX. Only Algebra 2 is registered for production.
+- Built service-worker checks simulate lazy course caching and offline reuse, an offline app-shell navigation, and Firebase requests bypassing the static cache. Unopened course chunks are not precached. These are code-level simulations, not physical-device offline acceptance.
 
 ## Previously verified in production
 
 - Parent Google sign-in, access to both learner spaces, Firebase saving and review history after reload.
 - The earlier content release updated through the app's update notice with existing progress preserved.
-- Eight Firestore emulator access-rule tests passed in GitHub Actions. Authentication and access rules are unchanged by this release.
+- The previous eight Firestore emulator access-rule tests passed in GitHub Actions. This release adds a ninth test for namespaced IDs and updates only the accepted problem-ID format; enrollment and isolation requirements remain unchanged. The new suite must pass before publishing those rules.
 
-## Hosted acceptance passed
+## Release 0.3 hosted acceptance
 
-- GitHub Actions run 50653889029 succeeded, including build, tests, rules emulator validation and Pages deployment (commit 7b86550273c861da945da7490b26918fd38f7f6c).
-- Live Chrome update loaded the section-only library and 5/6/7/8 selector.
-- A Section C five-problem round showed a neutral Quick problem title, section-only context and no answer/concept tag before reveal. Answer and concept tag appeared after reveal.
-- Starting another Section C round produced a different first problem. A Section D round showed Problem 1 of 8.
-- Existing production progress remained nine distinct ideas, eight confident unassisted and nine check-ins after updating. Acceptance browsing added no review ratings.
+Pending publication and live verification. The prior production checkpoint has ten distinct reviewed ideas, eight confident unassisted and ten check-ins, including the earlier C4-2 security verification. This upgrade should not add a production review event.
 
 ## Remaining acceptance
 - Actual phones/tablets, physical cross-device concurrent/offline sync, home-screen installation and screen-reader behavior remain unverified. Earlier Chrome viewport emulation did not take effect; do not claim a mobile visual pass.

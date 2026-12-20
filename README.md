@@ -2,8 +2,9 @@
 
 A mobile-friendly family revision app. Original simple problems are aligned to Algebra 2 sections A–D in IXL; this project is independent of IXL and does not connect to IXL accounts or scores.
 
-## Release 0.2
+## Release 0.3
 
+- Per-course content modules, permanent problem identities and per-learner course assignments. Course content downloads when opened; metadata drives course and section navigation.
 - Adrit and Kavya learner spaces; Adrit has 84 problems across four sections (21 internally tagged skills), and Kavya has a ready-to-grow empty library.
 - Section-only reviews with a choice of 5, 6, 7 or 8 simple problems. Each round draws and shuffles a fresh mix, spreading selection across internal topic groups. Fronts show a neutral title and the problem; hints are optional, and answers explain the key step.
 - Honest confidence check-ins and simple spaced repetition. Hinted answers never count as unassisted confidence, even if the hint is hidden before answering.
@@ -46,8 +47,11 @@ Open `preview/concept-cards-preview.html`. This file embeds its dependencies and
 
 | Path | Purpose |
 | --- | --- |
-| `src/cards.ts` | Reviewed card content and graph descriptions |
-| `src/curriculum.ts` | Profiles, sections, and IXL skill mapping |
+| `src/content/<course>/manifest.ts` | Course, subject, section and topic metadata |
+| `src/content/<course>/problems.ts` | One course’s original problems and diagrams |
+| `src/curriculum.ts` | Course registry, profiles and learner assignments |
+| `src/identity.ts`, `src/catalog.ts` | Permanent identities and curriculum validation |
+| `src/courseLoader.ts`, `src/useCourse.ts` | Lazy loading, validation, retry and stale-load protection |
 | `src/progress.ts` | Validation, merge, random section sampling, scheduling, backups |
 | `src/cloud.ts` | Google sign-in, membership checks, cloud event subscriptions |
 | `src/useReviews.ts` | Per-account local backup, outbox, synchronization state |
@@ -60,11 +64,13 @@ Open `preview/concept-cards-preview.html`. This file embeds its dependencies and
 
 ## Maintain the content
 
-Keep existing card IDs and their concept association unchanged when correcting wording. Add original problems to the `cards` array in `src/cards.ts`. Keep prompts short, with small numbers and one core idea per problem. Each item has an internal skill, optional hint, answer, short explanation and takeaway. Topic names are hidden until the answer is revealed; the front title stays neutral. Set `graphOnFront` only when a diagram is part of the question. Other diagrams accompany the answer. Math uses paired dollar delimiters; write prices in words to avoid accidental math delimiters.
+See [CONTENT_GUIDE.md](CONTENT_GUIDE.md) for adding problems, sections, courses and assignments. Existing Algebra 2 IDs remain unchanged. New courses prefix each local problem ID with a permanent course ID, so courses can reuse labels without mixing progress. Keep course IDs, local problem IDs and their concept associations stable when editing wording. `src/cards.ts` is only a compatibility re-export; edit `src/content/algebra2/problems.ts` instead.
+
+Keep prompts short, with small numbers and one core idea per problem. Each item has an internal topic, optional hint, answer, short explanation and takeaway. Topic names are hidden until the answer is revealed; the front title stays neutral. Set `graphOnFront` only when a diagram is part of the question. Math uses paired dollar delimiters; write prices in words to avoid accidental math delimiters.
 
 A section needs at least five unique problems to start a round. The current bank has 36 in A and 16 each in B–D. Sessions sample topic groups in shuffled rounds, choose random problems without replacement, and shuffle the resulting order. This spreads coverage without following the topic list. A fresh random session can include problems from earlier sessions; no cross-session no-repeat guarantee is made.
 
-Use original explanations and examples. Do not copy IXL question banks. Run content checks and review every new mathematical claim before publishing. Update the expected release counts in `scripts/check-content.mjs` and the version label when expanding the library.
+Use original explanations and examples. Do not copy IXL question banks. Run content checks and review every new mathematical claim before publishing. Update the course manifest’s declared `problemCount` when expanding a bank. The shared checks discover registered courses automatically.
 
 A child can propose changes in a pull request; a parent can review and merge them. Merging to `main` runs the checks and publishes through GitHub Pages when Pages has been enabled.
 
@@ -74,9 +80,11 @@ The default schedule is 10 minutes after “revisit”; 1 day for uncertain or h
 
 Each review has a unique ID. Repeated transmission does not create another attempt. Different devices' reviews are merged deterministically by their recorded time and ID. Keep device clocks reasonably accurate. This release synchronizes review history and schedules, not the exact open card or navigation position of an unfinished session.
 
+Open each assigned course online once after an app update to cache its current problem bank. A course never opened on that release may require a connection.
+
 Offline reviews appear on other devices only after uploading. Leave the app open online until it says “Saved to cloud.” Do not clear browser data while unsent reviews are pending. Export a backup if local storage becomes unavailable. Backups are tied to a learner profile and preserve existing reviews when restored.
 
-This release streams a learner's review history and keeps a local browser backup. That is suitable for the initial family deployment, but history grows over time: monitor Firestore reads and browser storage as usage grows. For a much larger or multi-year library, introduce per-card cloud summaries and paged history, with IndexedDB caching, before approaching quotas. The static learning content is separate from learner storage so this can evolve without rewriting the decks.
+This release streams a learner's review history and keeps a local browser backup. That is suitable for the initial family deployment, but history grows over time: monitor Firestore reads and browser storage as usage grows. For a much larger or multi-year library, introduce per-card cloud summaries and paged history, with IndexedDB caching, before approaching quotas. The static learning content is separate from learner storage so this can evolve without rewriting the decks. Adding cards does not create Firestore review documents until someone reviews them. Course counts and progress panels refer to the selected course; backups preserve all courses for that learner. Assignments organize the public content library; private review authorization remains enforced by Firebase enrollment rules.
 
 ## Privacy and costs
 

@@ -25,7 +25,7 @@ service cloud.firestore {
       return e.keys().hasAll(['id', 'cardId', 'reviewedAt', 'rating', 'usedHint'])
         && e.keys().hasOnly(['id', 'cardId', 'reviewedAt', 'rating', 'usedHint'])
         && e.id == reviewId && e.id is string && e.id.matches('[a-zA-Z0-9_-]{1,100}')
-        && e.cardId is string && e.cardId.matches('[A-D][1-9]-[1-9][0-9]*')
+        && e.cardId is string && e.cardId.matches('([A-D][1-9]-[1-9][0-9]*|[a-z][a-z0-9-]{0,63}__[a-zA-Z0-9][a-zA-Z0-9-]{0,79})')
         && e.rating in ['again', 'unsure', 'confident'] && e.usedHint is bool
         && e.reviewedAt is number && e.reviewedAt >= 1577836800000
         && e.reviewedAt <= request.time.toMillis() + 86400000;

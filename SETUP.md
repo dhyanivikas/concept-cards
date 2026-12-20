@@ -44,7 +44,7 @@ Do not put this membership list in the public source. Clients cannot create or c
 
 ## 4. Run security-rule tests before exposing real progress
 
-The provided eight security tests passed in GitHub Actions using the Firestore emulator. Re-run them when rules change.
+The security suite now has nine tests, including namespaced problem IDs for new courses. Re-run it when rules change; publish the matching `firestore.rules` before using a new course.
 
 For the pinned Firebase 11 SDK, install the compatible v4 rules-testing package and an appropriate Firebase CLI in a normal development environment:
 
@@ -84,7 +84,7 @@ The application uses relative asset paths so a project URL such as `https://OWNE
 
 ## Ongoing operation
 
-Review Firebase usage occasionally. Add original content through pull requests. Keep backups of review history. As histories become large, prioritize per-card summaries and IndexedDB over adding more unbounded history listeners.
+Review Firebase usage occasionally. Follow CONTENT_GUIDE.md to add original content and learner assignments through pull requests. Keep backups of review history. As histories become large, prioritize per-card summaries and IndexedDB over adding more unbounded history listeners.
 
 ## Production browser key restrictions
 
