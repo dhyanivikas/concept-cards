@@ -85,3 +85,7 @@ The application uses relative asset paths so a project URL such as `https://OWNE
 ## Ongoing operation
 
 Review Firebase usage occasionally. Add original content through pull requests. Keep backups of review history. As histories become large, prioritize per-card summaries and IndexedDB over adding more unbounded history listeners.
+
+## Production browser key restrictions
+
+The production key now has HTTP-referrer restrictions for the Pages host and the project sign-in helper, with four allowed Firebase APIs. See SECURITY.md for the exact configuration and its limits. Browser key visibility is expected; private progress still requires authenticated family enrollment under Firestore rules. Use emulators or a separate development key for localhost.

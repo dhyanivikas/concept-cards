@@ -85,3 +85,5 @@ The app and learning content are public on free GitHub Pages. Firebase stores ac
 Browser backups remain on a device and are not an encrypted vault. Sign out after syncing when sharing a device, and protect the operating-system account. Existing locally cached history can remain available to the same authenticated account offline; enrollment is checked again when reconnecting.
 
 Use Firebase Spark without attaching billing. Usage above a quota can interrupt service instead of charging automatically. Do not enable Blaze, paid cloud services, or live AI APIs as part of this setup. Review current provider terms and limits when changing the deployment.
+
+See [SECURITY.md](SECURITY.md) for production browser-key restrictions, private-data authorization and the limits of client-side key visibility.
