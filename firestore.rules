@@ -1,12 +1,24 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    function enrolled(profileId) {
+    function enrolledByUid(profileId) {
       return request.auth != null
         && exists(/databases/$(database)/documents/members/$(request.auth.uid))
         && (get(/databases/$(database)/documents/members/$(request.auth.uid)).data.role == 'parent'
           || (get(/databases/$(database)/documents/members/$(request.auth.uid)).data.role == 'learner'
             && get(/databases/$(database)/documents/members/$(request.auth.uid)).data.profileId == profileId));
+    }
+    function enrolledByEmail(profileId) {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email is string
+        && exists(/databases/$(database)/documents/enrollments/$(request.auth.token.email.lower()))
+        && (get(/databases/$(database)/documents/enrollments/$(request.auth.token.email.lower())).data.role == 'parent'
+          || (get(/databases/$(database)/documents/enrollments/$(request.auth.token.email.lower())).data.role == 'learner'
+            && get(/databases/$(database)/documents/enrollments/$(request.auth.token.email.lower())).data.profileId == profileId));
+    }
+    function enrolled(profileId) {
+      return enrolledByUid(profileId) || enrolledByEmail(profileId);
     }
     function validReview(reviewId) {
       let e = request.resource.data;
@@ -20,6 +32,11 @@ service cloud.firestore {
     }
     match /members/{uid} {
       allow get: if request.auth != null && request.auth.uid == uid;
+      allow list, create, update, delete: if false;
+    }
+    match /enrollments/{email} {
+      allow get: if request.auth != null && request.auth.token.email_verified == true
+        && request.auth.token.email is string && request.auth.token.email.lower() == email;
       allow list, create, update, delete: if false;
     }
     match /learners/{profileId}/reviews/{reviewId} {
