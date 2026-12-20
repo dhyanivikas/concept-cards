@@ -1,25 +1,26 @@
 # Verification report — release 0.1
 
+Verified 20 December 2026.
+
 ## Passed
 
+- GitHub Actions run 50586535768: build and GitHub Pages deployment succeeded. Live app: https://dhyanivikas.github.io/concept-cards/.
 - Production TypeScript check and Vite build.
-- 16 automated tests: six simulated DOM interaction tests and ten progress/data tests.
-- Content coverage: 84 uniquely identified cards, four per skill across all 21 skills in sections A–D.
-- All 154 delimited mathematical expressions render with KaTeX in strict validation mode.
-- Profile selection, separate local histories, progress after remount, skill filtering, hidden answers, optional hints, a complete four-card session, summary counts, and targeted retry.
-- Hint use remains recorded even when the hint is hidden before revealing the explanation.
-- Due-card ordering, spaced intervals, 30-day interval cap, idempotent event merging, ordering convergence, backup round trip, wrong-profile rejection, conflicting/invalid backup rejection, and stable-ID content edits.
-- PNG install icons and versioned offline-cache build artifacts generated.
-- A clean, separate `npm ci` install from the normalized lockfile succeeds (153 packages), using locally cached official npm packages.
-
-## Authored but not executed
-
-- Firebase emulator security tests in `tests/rules.emulator.mjs`. The Firebase CLI/emulator and rules-testing package were not available in the build environment. These tests must pass before cloud access control is considered verified.
+- 16 automated interaction/progress tests and content validation: 84 unique cards across 21 skills, with all 154 delimited math expressions validated by KaTeX.
+- The CI step testing learner isolation with the Firestore emulator passed; the suite contains eight tests covering anonymous/unenrolled denial, learner separation, parent access, verified-email enrollment, event validation and immutable/idempotent writes.
+- Real Chrome Google sign-in with the owner's enrolled account succeeded. Parent access to both Adrit and Kavya workspaces works.
+- Live hinted review of A1-1 saved successfully. Firebase console confirmed the review document, rating unsure and usedHint true. The app returned to one explored idea and Saved to cloud after reloading.
+- Desktop appearance inspected in Chrome at 1736 px wide, with no horizontal document overflow.
+- Live Firebase rules published from the repository rules. Spark/no-cost status confirmed. Only the parent is enrolled; children are intentionally deferred.
 
 ## Not yet verified
 
-- Real Google sign-in, production Firestore permissions, and automatic progress synchronization between actual devices: the owner-controlled cloud project is not connected yet.
-- Visual layout and touch behavior in an actual browser: the sandbox denied binding a local HTTP preview server, and the browser URL policy rejected a local `file:` preview.
-- Real Android/iOS/ChromeOS installation, offline service-worker operation, release-update behavior, accessibility with a screen reader, and GitHub Pages publication.
+- Automatic synchronization between separate physical devices and concurrent/offline reconciliation through the production backend.
+- Actual phone/tablet layouts and touch behavior. The viewport override API did not change the Chrome app's measured dimensions; no mobile visual pass is claimed.
+- Android/iOS installation, offline service-worker operation, upgrade/rollback behavior and screen-reader usability.
 
-The simulated DOM tests verify interaction logic, not CSS rendering, device compatibility, or a live cloud backend. Event-convergence tests verify the merge algorithm; they are not end-to-end Firebase tests. After local checks, an empty owner-controlled GitHub repository and a Firebase Spark project/Web app were created. No source has been uploaded and no real learner progress has been stored.
+The DOM tests verify interaction logic rather than CSS/device compatibility. One sample hinted review remains in Adrit's live history from acceptance testing. Confidence check-ins are self-reports, not IXL scores or mastery assessments.
+
+## Build maintenance
+
+The original offline-generated lockfile contains incomplete native optional-package entries on Linux. The current CI workflow regenerates a portable lockfile before npm ci and uploads it as an artifact. Build/deployment are working, but retrieving and committing that corrected lockfile and removing the regeneration step remains maintenance work for reproducible installs.

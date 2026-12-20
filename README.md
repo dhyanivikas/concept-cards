@@ -12,7 +12,9 @@ A mobile-friendly family revision app. Original conceptual cards are aligned to 
 - Responsive layouts, keyboard-accessible controls, installable web-app manifest, bundled math fonts, offline cache, and user-triggered release updates.
 - GitHub Pages publication workflow. No runtime AI, server functions, subscriptions, or payment method required for the intended setup.
 
-Cloud synchronization is **not enabled until the owner's Firebase project, rules, authorized domains, and learner memberships are configured**. Without configuration the app labels itself as a local preview. Preview reviews are never silently uploaded into a signed-in learner's account.
+Live family deployment: https://dhyanivikas.github.io/concept-cards/. Parent Google sign-in and cloud saving have been verified; children will be enrolled later. See `TEST_REPORT.md` for device-testing limits.
+
+For a new deployment, cloud synchronization is **not enabled until the owner's Firebase project, rules, authorized domains, and learner memberships are configured**. Without configuration the app labels itself as a local preview. Preview reviews are never silently uploaded into a signed-in learner's account.
 
 ## Local development
 

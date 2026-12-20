@@ -1,10 +1,8 @@
 # Owner setup and publication
 
-Status: source and build prepared. The owner-controlled public repository `https://github.com/dhyanivikas/concept-cards` has been created and is empty. The Firebase project `concept-cards-family` and Web app `Concept Cards Web` have been created under the owner's Google account. The console confirms **Spark — No cost ($0/month)**. Google Analytics and optional Gemini assistance were switched off during project creation.
+Live: https://dhyanivikas.github.io/concept-cards/. Source: https://github.com/dhyanivikas/concept-cards. Firebase project `concept-cards-family` is configured on Spark, no cost, with Google sign-in, Standard Firestore in nam5, published access rules and the Pages authorized domain. Parent sign-in and cloud saving are verified. The children are not enrolled yet, as requested.
 
-The browser web configuration is saved in `public/firebase-config.json`. Firebase Authentication is initialized. Google sign-in has not yet been saved: its setup form requires choosing a project support email, which may be displayed during sign-in. Firestore, production rules, authorized domains, family membership, and live sync remain to be configured and tested. GitHub upload is blocked until the ChatGPT browser extension is allowed local-file access; no source files were uploaded.
-
-The project owner explicitly approved accepting the Firebase terms during creation. No billing account was attached and no paid service was enabled.
+The owner approved Firebase terms and the support contact during setup. No billing account is attached. The instructions below support future maintenance or a new deployment. See TEST_REPORT.md for verification limits.
 
 ## 1. Create an owner-controlled Firebase project
 
@@ -30,7 +28,9 @@ firebase deploy --only firestore:rules --project YOUR_PROJECT_ID
 
 ## 3. Enroll the family
 
-Each person signs in once. An unenrolled account can open Settings and expand **Show my account ID for family setup**. Alternatively, the owner can obtain the UID from Firebase Authentication's Users list.
+Preferred: create a private `enrollments` document whose ID is the lowercase Google email. Set `role: "parent"` for the owner, or `role: "learner"` and `profileId: "adrit"` or `"kavya"` for a child. Email access requires a verified Google email. Do not publish this list. The parent is already enrolled; defer children until their emails are supplied.
+
+Alternatively, enroll by UID. Each person signs in once. An unenrolled account can open Settings and expand **Show my account ID for family setup**. Alternatively, the owner can obtain the UID from Firebase Authentication's Users list.
 
 Using the Firebase console as owner, create the following documents in the `members` collection:
 
@@ -44,7 +44,7 @@ Do not put this membership list in the public source. Clients cannot create or c
 
 ## 4. Run security-rule tests before exposing real progress
 
-The provided security tests require Firebase's emulator and a compatible rules-testing package; they were not available in the restricted build environment.
+The provided eight security tests passed in GitHub Actions using the Firestore emulator. Re-run them when rules change.
 
 For the pinned Firebase 11 SDK, install the compatible v4 rules-testing package and an appropriate Firebase CLI in a normal development environment:
 
