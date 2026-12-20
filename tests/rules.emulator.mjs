@@ -8,6 +8,8 @@ before(async()=>{
  env=await initializeTestEnvironment({projectId:'demo-concept-cards',firestore:{host:'127.0.0.1',port:8080,rules:readFileSync('firestore.rules','utf8')}});
  await env.withSecurityRulesDisabled(async context=>{
   const db=context.firestore();await setDoc(doc(db,'members','son'),{role:'learner',profileId:'adrit'});await setDoc(doc(db,'members','daughter'),{role:'learner',profileId:'kavya'});await setDoc(doc(db,'members','parent'),{role:'parent'});
+  await setDoc(doc(db,'enrollments','adrit@example.test'),{role:'learner',profileId:'adrit'});
+  await setDoc(doc(db,'enrollments','parent@example.test'),{role:'parent'});
  });
 });
 after(async()=>{await env?.cleanup();});
@@ -35,4 +37,24 @@ test('replays are idempotent, history cannot be changed or deleted, and malforme
 });
 test('learners cannot enroll themselves or elevate their role',async()=>{
  const db=env.authenticatedContext('son').firestore();await assertFails(setDoc(doc(db,'members','son'),{role:'parent'}));await assertFails(getDocs(collection(db,'members')));
+});
+test('verified email enrollment works before a UID membership has been created',async()=>{
+ const db=env.authenticatedContext('email-son',{email:'adrit@example.test',email_verified:true}).firestore();
+ await assertSucceeds(getDoc(doc(db,'enrollments','adrit@example.test')));
+ await assertSucceeds(getDocs(collection(db,'learners','adrit','reviews')));
+ await assertFails(getDocs(collection(db,'learners','kavya','reviews')));
+ await assertFails(getDoc(doc(db,'enrollments','parent@example.test')));
+ await assertFails(setDoc(doc(db,'enrollments','adrit@example.test'),{role:'parent'}));
+});
+test('unverified or unenrolled email claims do not grant progress access',async()=>{
+ const unverified=env.authenticatedContext('unverified',{email:'adrit@example.test',email_verified:false}).firestore();
+ const other=env.authenticatedContext('other-email',{email:'other@example.test',email_verified:true}).firestore();
+ await assertFails(getDoc(doc(unverified,'enrollments','adrit@example.test')));
+ await assertFails(getDocs(collection(unverified,'learners','adrit','reviews')));
+ await assertFails(getDocs(collection(other,'learners','adrit','reviews')));
+});
+test('an enrolled parent email can access both learner spaces',async()=>{
+ const db=env.authenticatedContext('email-parent',{email:'parent@example.test',email_verified:true}).firestore();
+ await assertSucceeds(getDocs(collection(db,'learners','adrit','reviews')));
+ await assertSucceeds(getDocs(collection(db,'learners','kavya','reviews')));
 });
