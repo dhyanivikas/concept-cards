@@ -13,14 +13,33 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 24
           cache: npm
+      # One-time portability repair: replace empty optional native-package
+      # placeholders produced by the restricted macOS package cache.
+      # Remove this repair after committing the generated lockfile artifact.
+      - name: Generate portable dependency lockfile
+        run: |
+          rm package-lock.json
+          npm install --package-lock-only --ignore-scripts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: portable-package-lock
+          path: package-lock.json
       - run: npm ci
       - run: npm test
       - run: npm run check:content
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 25
+      - name: Install security-rule test tooling
+        run: npm install --no-save --package-lock=false @firebase/rules-unit-testing@4 firebase-tools@14
+      - name: Test learner isolation with the Firestore emulator
+        run: npx firebase emulators:exec --only firestore --project demo-concept-cards "node --test tests/rules.emulator.mjs"
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request'
