@@ -1,4 +1,5 @@
-import type { Card, Progress, ReviewEvent, SectionId } from './types.ts';
+import { validProblemId } from './identity.ts';
+import type { Card, Progress, ReviewEvent, SectionId, CourseId } from './types.ts';
 
 export const DAY = 86_400_000;
 export const INTERVALS = [1, 3, 7, 14, 30];
@@ -7,7 +8,7 @@ export function validEvent(value: unknown): value is ReviewEvent {
   if (!value || typeof value !== 'object') return false;
   const e = value as ReviewEvent;
   return typeof e.id === 'string' && /^[a-zA-Z0-9_-]{1,100}$/.test(e.id)
-    && typeof e.cardId === 'string' && /^[A-D][1-9]-[1-9][0-9]*$/.test(e.cardId)
+    && validProblemId(e.cardId)
     && Number.isFinite(e.reviewedAt) && e.reviewedAt >= 1577836800000 && e.reviewedAt <= Date.now() + DAY
     && ['again', 'unsure', 'confident'].includes(e.rating) && typeof e.usedHint === 'boolean';
 }
@@ -38,9 +39,9 @@ export function deriveProgress(events: ReviewEvent[]): Record<string, Progress> 
 
 // Fresh selection and order on every session. Topic groups stay internal so a
 // short round covers several concepts without showing strategy clues up front.
-export function randomSectionSession(cards: Card[], section: SectionId, limit = 8, random = Math.random): Card[] {
+export function randomSectionSession(cards: Card[], courseId: CourseId, section: SectionId, limit = 8, random = Math.random): Card[] {
   const count = Math.min(8, Math.max(5, Number.isFinite(limit) ? Math.floor(limit) : 8));
-  const eligible = [...new Map(cards.filter(c => c.section === section).map(c => [c.id, c])).values()];
+  const eligible = [...new Map(cards.filter(c => c.courseId === courseId && c.section === section).map(c => [c.id, c])).values()];
   if (eligible.length < 5) return [];
   function shuffled<T>(items: T[]): T[] {
     const result = [...items];
@@ -76,4 +77,9 @@ export function parseBackup(text: string, expectedProfile: string): ReviewEvent[
     seen.set(e.id, e);
   }
   return mergeEvents(backup.events);
+}
+
+export function courseReviews(events: ReviewEvent[], cards: Card[]): ReviewEvent[] {
+  const ids = new Set(cards.map(c => c.id));
+  return events.filter(event => ids.has(event.cardId));
 }

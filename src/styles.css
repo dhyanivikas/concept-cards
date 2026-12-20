@@ -11,3 +11,5 @@
 
 .skill-info h2{font-size:1rem;letter-spacing:-.01em;line-height:1.5}
 @media(max-width:600px){.skill-info h2{font-size:.9rem}.skill-row .button.small{max-width:110px}.library-toolbar>.muted{font-size:.75rem}}
+
+.course-picker{margin:0 0 24px}.course-loading h1{font-size:1.5rem}.course-loading .button{margin-top:16px}
