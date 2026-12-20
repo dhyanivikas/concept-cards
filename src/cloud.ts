@@ -53,7 +53,14 @@ export async function connectCloud(update: (state: CloudState) => void): Promise
       }
       const membershipDoc = await getDoc(doc(client.db, 'members', user.uid));
       if (current !== revision) return;
-      const membership = membershipDoc.data() as Membership | undefined;
+      let membership = membershipDoc.data() as Membership | undefined;
+      if (!membership && user.email && user.emailVerified) {
+        // A parent can enroll a verified Google email before the child's first
+        // sign-in. This collection is private and cannot be edited by clients.
+        const enrollment = await getDoc(doc(client.db, 'enrollments', user.email.toLowerCase()));
+        if (current !== revision) return;
+        membership = enrollment.data() as Membership | undefined;
+      }
       if (!validMembership(membership)) {
         lastMembership = undefined;
         try { localStorage.removeItem(`concept-cards:membership:${user.uid}`); } catch { /* Cloud access remains denied. */ }
