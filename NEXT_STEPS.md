@@ -6,7 +6,7 @@ Firebase: concept-cards-family, Spark, no billing attached. Parent is enrolled; 
 
 Release 0.3 separates course metadata/content, lazy-loads problem banks and assigns courses per learner. Adrit retains Algebra 2’s 84 original problems; Kavya remains unassigned. Existing problem identities and backup schema are preserved. New courses receive namespaced IDs. Sessions remain randomized, 5–8 problems, with neutral front titles and hints only when requested.
 
-Local validation: 35 tests, all 84 legacy identity/concept associations, content/195-math-expression checks and a production build with simulated service-worker cache checks. See TEST_REPORT.md for hosted validation and outstanding physical-device checks. See CONTENT_GUIDE.md for expansion instructions.
+Local validation: 35 tests, all 84 legacy identity/concept associations, content/195-math-expression checks and a production build with simulated service-worker cache checks. Hosted run 50668241979 and live Chrome acceptance passed, with all ten existing check-ins preserved. Matching Firebase rules are published. See TEST_REPORT.md for details and outstanding physical-device checks. See CONTENT_GUIDE.md for expansion instructions.
 
 Next: add reviewed content/subjects when requested, enroll children when their emails are supplied, test physical phones/tablets and concurrent/offline synchronization. At larger history sizes, add paged events, per-problem cloud summaries and IndexedDB caching.
 

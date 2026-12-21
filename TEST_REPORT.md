@@ -15,11 +15,17 @@
 
 - Parent Google sign-in, access to both learner spaces, Firebase saving and review history after reload.
 - The earlier content release updated through the app's update notice with existing progress preserved.
-- The previous eight Firestore emulator access-rule tests passed in GitHub Actions. This release adds a ninth test for namespaced IDs and updates only the accepted problem-ID format; enrollment and isolation requirements remain unchanged. The new suite must pass before publishing those rules.
+- The previous eight Firestore emulator access-rule tests passed in GitHub Actions. All nine now pass for this release, including namespaced IDs; enrollment and isolation requirements remain unchanged.
 
 ## Release 0.3 hosted acceptance
 
-Pending publication and live verification. The prior production checkpoint has ten distinct reviewed ideas, eight confident unassisted and ten check-ins, including the earlier C4-2 security verification. This upgrade should not add a production review event.
+- GitHub Actions run 50668241979 succeeded (commit eba38561db142200affc2ce5d00fd1cf6bc37106), including all 35 app tests, content checks, nine Firestore emulator tests, production/cache checks and Pages deployment.
+- The ninth emulator test verified namespaced IDs, learner isolation and rejection of malformed identifiers. Matching live rules were published on 20 December 2026 at 11:17 am Pacific; only the allowed problem-ID format changed.
+- Live Chrome showed Version 0.3 with one assigned course, 84 problems and all four sections. The app update flow and subsequent reload succeeded with server-confirmed Saved to cloud status.
+- Adrit’s progress remained ten distinct ideas, eight confident unassisted and ten check-ins before/after the upgrade and after another reload. Acceptance added no review ratings.
+- A five-problem Section C round showed a neutral Quick problem front with no topic label or answer. Revealing displayed the answer, explanation, graph and topic; leaving without rating added no progress.
+- Kavya still showed an empty library. Multi-course behavior was verified with test fixtures only; no unfinished subjects were added to production.
+- Desktop Chrome’s library layout was visually checked. Physical phones/tablets, actual offline sessions and concurrent-device behavior remain in the acceptance list below.
 
 ## Remaining acceptance
 - Actual phones/tablets, physical cross-device concurrent/offline sync, home-screen installation and screen-reader behavior remain unverified. Earlier Chrome viewport emulation did not take effect; do not claim a mobile visual pass.
